@@ -20,4 +20,4 @@ Layout inspired by tamalsen.dev. All text, projects and images are Khanh's own.
 
 Vendored libraries: GSAP 3.12.5 with ScrollTrigger (send button and scroll motion) and Lenis 1.1.13 (smooth scrolling) in `js/vendor/`.
 
-When the site is hosted, change `og:image` in `index.html` to the full URL of `assets/images/hero-stream.jpg` so link previews on LinkedIn and in messages show the photo.
+Live at https://jerrythecoder0310.github.io/tbkn/ (GitHub Pages, main branch, root). If the address changes (a custom domain, say), update `og:image` and `og:url` in `index.html` so link previews still show the photo.
