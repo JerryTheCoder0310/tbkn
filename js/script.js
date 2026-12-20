@@ -96,7 +96,6 @@
     var b = nameEl.getBoundingClientRect().bottom;
     nav.classList.toggle("scrolled", b < 0);
     nav.classList.toggle("hidden", b >= 0 && window.scrollY > 50);
-    toTop.classList.toggle("on", window.scrollY > 700);
     var max = doc.documentElement.scrollHeight - window.innerHeight;
     progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ")";
   }
@@ -172,14 +171,16 @@
   /* ---------- hero subtitle ---------- */
   var typed = $("#typed");
   if (!reduceMotion) {
+    /* typing starts at 0.45s, between the name (0.1s) and the links (0.6s), and finishes around 1.9s */
     var text = typed.textContent, i = 0;
-    typed.textContent = "";
-    (function type() {
+    typed.innerHTML = "<b>_</b>";
+    var type = function () {
       typed.innerHTML = "";
       typed.appendChild(doc.createTextNode(text.slice(0, i)));
       var c = doc.createElement("b"); c.textContent = "_"; typed.appendChild(c);
-      if (i++ < text.length) setTimeout(type, 42);
-    })();
+      if (i++ < text.length) setTimeout(type, 30);
+    };
+    setTimeout(type, 450);
   }
 
   /* ---------- custom cursor ---------- */

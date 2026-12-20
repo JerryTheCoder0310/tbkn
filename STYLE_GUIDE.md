@@ -129,3 +129,9 @@ Runs on GSAP 3.12.5 + ScrollTrigger (`js/vendor/`, GSAP Standard License), shari
 - Cursor ring follows closely (30% of the gap per frame) and grows only from 38px to 46px over links and buttons, with a faint fill. Nothing should feel like it flies across the screen.
 - Wheel scrolling uses Lenis in lerp mode (0.07): a flick glides and settles. In-page links ease in and out (cubic) over 0.9 to 1.8s by distance. The scroll cue glides to What I Work On over 1.8s. Back to top uses a quartic ease capped at 1.6s: soft start, fast middle, soft landing.
 - Outside the Lab opens a photo viewer, not a project panel: the photo at full width, a caption with its position (1 / 5) and thumbnails. Project galleries keep the side panel with Role, Tools and Result.
+
+## 15. Hero entrance (Dec 20)
+
+- Subtitle: "Environmental Engineering Student and Researcher." The name has a wider word gap (word-spacing 0.28em) so KHANH and NGUYEN read as two words.
+- One shared 0.9s rise, staggered so the first screen settles as a single sequence: photo settles from 0s, name at 0.1s, typing from 0.45s (30ms a letter, done near 1.9s), links at 0.6s, scroll cue and back-to-top button at 0.8s.
+- The back-to-top button is always on screen at the bottom right, and always glides to the top with the quartic ease.
