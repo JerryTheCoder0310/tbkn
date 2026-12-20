@@ -133,5 +133,8 @@ Runs on GSAP 3.12.5 + ScrollTrigger (`js/vendor/`, GSAP Standard License), shari
 ## 15. Hero entrance (Dec 20)
 
 - Subtitle: "Environmental Engineering Student and Researcher." The name has a wider word gap (word-spacing 0.28em) so KHANH and NGUYEN read as two words.
-- One shared 0.9s rise, staggered so the first screen settles as a single sequence: photo settles from 0s, name at 0.1s, typing from 0.45s (30ms a letter, done near 1.9s), links at 0.6s, scroll cue and back-to-top button at 0.8s.
-- The back-to-top button is always on screen at the bottom right, and always glides to the top with the quartic ease.
+- One clock for the first screen. A tiny script in the head adds `.intro` (pieces hidden); script.js adds `.go` once the hero photo and fonts are ready (1.5s at most). If scripts fail, the head script shows everything after 3s.
+- Even 0.15s steps, all settled by 1.6s: photo 0s (1.6s settle), name 0.15s, subtitle types 0.3s to about 1.35s, links 0.45s, scroll cue and back-to-top 0.6s. Rises are 0.9s.
+- The back-to-top button is always on screen at the bottom right on a solid background (no backdrop blur), and glides to the top with the quartic ease.
+- The menu works out the current section from scroll positions, so it is right on load and on short screens.
+- After changing css/styles.css or js/script.js, bump the `?v=` tag on both links in index.html so browsers fetch the new files instead of a cached copy.

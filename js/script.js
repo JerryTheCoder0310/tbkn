@@ -156,31 +156,50 @@
   $$("#mm a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
 
   var navLinks = $$(".nav ul a");
-  var sectionIO = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var id = e.target.id === "projects" ? "work" : e.target.id;
-      navLinks.forEach(function (a) {
-        if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
-      });
+  /* the menu marks the section that holds the line 45% down the screen; worked out from positions,
+     so it is right on load and on short screens too */
+  var sections = $$("main > section");
+  function spy() {
+    var line = window.innerHeight * 0.45, cur = "home";
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s.id; });
+    if (cur === "projects") cur = "work";
+    navLinks.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + cur) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
     });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  $$("main > section").forEach(function (s) { sectionIO.observe(s); });
+  }
+  var sectionIO = new IntersectionObserver(spy, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach(function (s) { sectionIO.observe(s); });
+  spy(); window.addEventListener("load", spy); window.addEventListener("resize", spy);
 
-  /* ---------- hero subtitle ---------- */
-  var typed = $("#typed");
-  if (!reduceMotion) {
-    /* typing starts at 0.45s, between the name (0.1s) and the links (0.6s), and finishes around 1.9s */
-    var text = typed.textContent, i = 0;
-    typed.innerHTML = "<b>_</b>";
-    var type = function () {
-      typed.innerHTML = "";
-      typed.appendChild(doc.createTextNode(text.slice(0, i)));
+  /* ---------- hero entrance ----------
+     One clock for the whole first screen. It starts when the photo and fonts are ready (1.5s at most):
+     photo 0s, name 0.15s, subtitle types from 0.3s to about 1.35s, links 0.45s, scroll cue and
+     back-to-top 0.6s. The timings for the other pieces live in the CSS under .intro.go. */
+  var root = doc.documentElement, typed = $("#typed"), fullText = typed.textContent, entered = false;
+  function typeOut() {
+    var t0 = performance.now(), D = 1050;
+    (function step(now) {
+      var n = Math.max(0, Math.min(fullText.length, Math.round((now - t0) / D * fullText.length)));
+      typed.textContent = fullText.slice(0, n);
       var c = doc.createElement("b"); c.textContent = "_"; typed.appendChild(c);
-      if (i++ < text.length) setTimeout(type, 30);
-    };
-    setTimeout(type, 450);
+      if (n < fullText.length) requestAnimationFrame(step);
+    })(t0);
+  }
+  function enter() {
+    if (entered) return;
+    entered = true;
+    if (root.classList.contains("go")) return; /* the 3s fallback already showed everything */
+    typed.innerHTML = "<b>_</b>";
+    root.classList.add("go");
+    setTimeout(typeOut, 300);
+  }
+  if (root.classList.contains("intro")) {
+    var waits = [], heroImg = $(".hero-bg img");
+    if (heroImg && heroImg.decode) waits.push(heroImg.decode().catch(function () {}));
+    if (doc.fonts && doc.fonts.ready) waits.push(doc.fonts.ready);
+    Promise.all(waits).then(enter, enter);
+    setTimeout(enter, 1500);
   }
 
   /* ---------- custom cursor ---------- */
