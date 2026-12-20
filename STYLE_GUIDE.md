@@ -138,3 +138,5 @@ Runs on GSAP 3.12.5 + ScrollTrigger (`js/vendor/`, GSAP Standard License), shari
 - The back-to-top button is always on screen at the bottom right on a solid background (no backdrop blur), and glides to the top with the quartic ease.
 - The menu works out the current section from scroll positions, so it is right on load and on short screens.
 - After changing css/styles.css or js/script.js, bump the `?v=` tag on both links in index.html so browsers fetch the new files instead of a cached copy.
+- The back-to-top button is named `lift` (class and id), not "top" or "back-to-top": ad blockers with annoyance filters hide buttons with those common names, which made it vanish for visitors using them.
+- Project cards carry no plus badge on hover; the "View project" line is the cue.

@@ -91,7 +91,7 @@
   };
 
   /* ---------- navigation ---------- */
-  var nav = $("#nav"), nameEl = $("#name"), toTop = $("#top");
+  var nav = $("#nav"), nameEl = $("#name"), toTop = $("#lift");
   function onScroll() {
     var b = nameEl.getBoundingClientRect().bottom;
     nav.classList.toggle("scrolled", b < 0);
