@@ -108,7 +108,8 @@
      Off for people who ask their system for reduced motion; touch scrolling stays native. */
   var lenis = null;
   if (window.Lenis && !reduceMotion) {
-    lenis = new window.Lenis({ duration: 1.15, easing: function (x) { return Math.min(1, 1.001 - Math.pow(2, -10 * x)); }, smoothWheel: true });
+    /* lerp: each frame closes 7% of the gap, so a wheel flick glides and settles softly */
+    lenis = new window.Lenis({ lerp: 0.07, wheelMultiplier: 0.9, smoothWheel: true });
     if (window.gsap) {
       window.gsap.ticker.add(function (s) { lenis.raf(s * 1000); });
       window.gsap.ticker.lagSmoothing(0);
@@ -116,8 +117,16 @@
       (function raf(time) { lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
     }
   }
-  function goTo(target) {
-    if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : -64, duration: 1.3, force: true });
+  var easeInOutCubic = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var easeInOutQuart = function (x) { return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2; };
+  /* long trips take a little longer, short ones stay quick; back to top starts soft, speeds up, lands soft */
+  function goTo(target, slow) {
+    if (lenis) {
+      var y = target === 0 ? 0 : target.getBoundingClientRect().top + window.scrollY - 64;
+      var dist = Math.abs(y - window.scrollY);
+      var dur = target === 0 ? Math.min(1.6, 0.8 + dist / 6000) : slow ? 1.8 : Math.min(1.8, 0.9 + dist / 4000);
+      lenis.scrollTo(target === 0 ? 0 : y, { duration: dur, easing: target === 0 ? easeInOutQuart : easeInOutCubic, force: true });
+    }
     else if (target === 0) window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   }
@@ -131,7 +140,7 @@
       var el = id.length > 1 && doc.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      goTo(id === "#home" ? 0 : el);
+      goTo(id === "#home" ? 0 : el, a.classList.contains("cue"));
       if (history.replaceState) history.replaceState(null, "", id);
     });
   });
@@ -184,7 +193,7 @@
       dot.style.transform = "translate(" + mx + "px," + my + "px)";
     });
     (function follow() {
-      rx += (mx - rx) * (reduceMotion ? 1 : 0.16); ry += (my - ry) * (reduceMotion ? 1 : 0.16);
+      rx += (mx - rx) * (reduceMotion ? 1 : 0.3); ry += (my - ry) * (reduceMotion ? 1 : 0.3);
       ring.style.transform = "translate(" + rx + "px," + ry + "px)";
       requestAnimationFrame(follow);
     })();
@@ -257,7 +266,8 @@
     var shots = current.shots;
     index = Math.max(0, Math.min(shots.length - 1, i));
     var s = shots[index];
-    lbImg.src = src(s[0]); lbImg.alt = s[1]; lbCap.textContent = s[2];
+    lbImg.src = src(s[0]); lbImg.alt = s[1];
+    lbCap.textContent = lb.classList.contains("photo") ? s[2] + "  \u00b7  " + (index + 1) + " / " + shots.length : s[2];
     lbFig.classList.remove("swap"); void lbFig.offsetWidth; if (!reduceMotion) lbFig.classList.add("swap");
     prev.disabled = index === 0; next.disabled = index === shots.length - 1;
     var multi = shots.length > 1;
@@ -272,6 +282,7 @@
   function openGallery(key, start, trigger) {
     current = PROJECTS[key]; if (!current) return;
     if (trigger) opener = trigger;
+    lb.classList.toggle("photo", key === "outside");
     var at = ORDER.indexOf(key);
     nextKey = at < 0 ? null : ORDER[(at + 1) % ORDER.length];
     nextp.hidden = !nextKey;

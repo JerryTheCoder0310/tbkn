@@ -122,3 +122,10 @@ Runs on GSAP 3.12.5 + ScrollTrigger (`js/vendor/`, GSAP Standard License), shari
 - Photos in project cards and the mosaic drift 10% inside their frames with the scroll. Hover zoom uses the CSS `scale` property so it does not fight the drift.
 - A 2px green reading-progress line runs along the top edge.
 - The gallery ends with a "Next project" card that steps through the six projects in page order, like the project pages on tamalsen.dev.
+
+## 14. Cards, cursor, scrolling and the photo viewer (Dec 20 revision)
+
+- Project cards show only the image, the title (up to two lines) and the category with dates. Hovering any part of the card does three things, as on tamalsen.dev: the card lifts 4px, a round "+" fades in on the image, and the category rolls up while "View project" with a growing line rolls in. Descriptions live in the gallery, not on the card.
+- Cursor ring follows closely (30% of the gap per frame) and grows only from 38px to 46px over links and buttons, with a faint fill. Nothing should feel like it flies across the screen.
+- Wheel scrolling uses Lenis in lerp mode (0.07): a flick glides and settles. In-page links ease in and out (cubic) over 0.9 to 1.8s by distance. The scroll cue glides to What I Work On over 1.8s. Back to top uses a quartic ease capped at 1.6s: soft start, fast middle, soft landing.
+- Outside the Lab opens a photo viewer, not a project panel: the photo at full width, a caption with its position (1 / 5) and thumbnails. Project galleries keep the side panel with Role, Tools and Result.
