@@ -204,7 +204,7 @@ section { position: relative; overflow: hidden; padding: var(--section-y) var(--
 }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 /* hero entrance on one clock: the head script adds .intro (pieces hidden), script.js adds .go once the
-   photo and fonts are ready. Each piece starts 0.15s after the one before; all settle by 1.6s. */
+   photo and fonts are ready. Each piece starts 0.15s after the one before; the subtitle finishes typing last, near 2.35s. */
 .intro .hero-bg img, .intro .big, .intro .sub, .intro .find, .intro .cue, .intro .lift { opacity: 0; }
 .intro.go .hero-bg img { opacity: 1; animation: settle 1.6s var(--ease) both; }
 .intro.go .big { opacity: 1; animation: rise 0.9s 0.15s var(--ease) both; }
@@ -326,7 +326,7 @@ section { position: relative; overflow: hidden; padding: var(--section-y) var(--
 .pg.is-filtered .pc.w .im img { position: static; }
 .pg.is-filtered .pc.w .pt { padding: var(--s5) var(--s5) var(--s6); }
 .pc[hidden] { display: none !important; }
-.pc:hover, .pc:focus-within { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+.pc:hover, .pc:focus-within { transform: translateY(-10px); box-shadow: 0 28px 56px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(74, 222, 128, 0.22); }
 .pc .im { position: relative; height: 220px; overflow: hidden; background: #0b0e0c; }
 .pc img { width: 100%; height: 100%; object-fit: cover; scale: 1.12; transition: scale 0.8s var(--ease); }
 .pc:hover img { scale: 1.16; }
@@ -348,7 +348,6 @@ section { position: relative; overflow: hidden; padding: var(--section-y) var(--
 .pc:hover .swap small, .pc:focus-within .swap small { transform: translateY(-100%); opacity: 0; }
 .pc:hover .swap .more, .pc:focus-within .swap .more { transform: none; opacity: 1; }
 .pc:hover .swap .more i, .pc:focus-within .swap .more i { transform: scaleX(1); }
-/* round "+" that appears on the image */
 
 /* experience */
 .exp-wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
@@ -496,16 +495,18 @@ section { position: relative; overflow: hidden; padding: var(--section-y) var(--
 footer { background: var(--bg-deep); text-align: center; padding: var(--s5); color: var(--text-muted); font-size: var(--fs-small); }
 footer a { color: inherit; }
 
+/* back to top: a solid light tile, the brightest thing in the corner so it is easy to find (after tamalsen.dev).
+   Hover and press use the separate translate/scale properties because the entrance animation holds transform. */
 .lift {
-  position: fixed; right: var(--s5); bottom: var(--s5); z-index: 40; width: 48px; height: 48px;
-  display: grid; place-items: center; background: rgba(26, 32, 28, 0.95); border: 1px solid var(--line); border-radius: 50%;
-  cursor: pointer; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-  transition: background var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
+  position: fixed; right: var(--s5); bottom: var(--s5); z-index: 40; width: 56px; height: 56px;
+  display: grid; place-items: center; background: var(--paper); border: 0; border-radius: 14px; cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease), translate 0.35s var(--ease), scale 0.2s var(--ease);
 }
-.lift:hover { box-shadow: 0 10px 28px rgba(74, 222, 128, 0.3); }
-.lift:hover { background: var(--accent); border-color: var(--accent); }
-.lift svg { width: 20px; height: 20px; stroke: var(--accent); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-fast); }
-.lift:hover svg { stroke: #0b1a10; }
+.lift svg { width: 24px; height: 24px; stroke: var(--accent-deep); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.35s var(--ease), translate 0.35s var(--ease); }
+.lift:hover, .lift:focus-visible { background: var(--accent); translate: 0 -4px; box-shadow: 0 18px 36px rgba(74, 222, 128, 0.32); }
+.lift:hover svg, .lift:focus-visible svg { stroke: #0b1a10; translate: 0 -2px; }
+.lift:active { scale: 0.94; }
 
 /* gallery dialog */
 .lb { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: var(--s5); }
@@ -616,7 +617,7 @@ footer a { color: inherit; }
   .pc.w .im { height: 220px; }
   .pc .im { height: 220px; }
   .tab button { flex-direction: column; align-items: flex-start; gap: var(--s1); }
-  .lift { right: var(--s4); bottom: var(--s4); width: 44px; height: 44px; }
+  .lift { right: var(--s4); bottom: var(--s4); width: 48px; height: 48px; border-radius: 12px; }
   /* phone: one wide photo on top, then a 2 x 2 grid of squares, so no cell is left empty */
   .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: var(--s3); }
   .t1 { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 3 / 2; }

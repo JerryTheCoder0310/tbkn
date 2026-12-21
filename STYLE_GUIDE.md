@@ -134,9 +134,10 @@ Runs on GSAP 3.12.5 + ScrollTrigger (`js/vendor/`, GSAP Standard License), shari
 
 - Subtitle: "Environmental Engineering Student and Researcher." The name has a wider word gap (word-spacing 0.28em) so KHANH and NGUYEN read as two words.
 - One clock for the first screen. A tiny script in the head adds `.intro` (pieces hidden); script.js adds `.go` once the hero photo and fonts are ready (1.5s at most). If scripts fail, the head script shows everything after 3s.
-- Even 0.15s steps, all settled by 1.6s: photo 0s (1.6s settle), name 0.15s, subtitle types 0.3s to about 1.35s, links 0.45s, scroll cue and back-to-top 0.6s. Rises are 0.9s.
-- The back-to-top button is always on screen at the bottom right on a solid background (no backdrop blur), and glides to the top with the quartic ease.
+- Even 0.15s steps, all settled by 1.6s: photo 0s (1.6s settle), name 0.15s, subtitle types 0.3s to about 2.35s (slower on purpose, so the line reads as it appears), links 0.45s, scroll cue and back-to-top 0.6s. Rises are 0.9s.
+- The back-to-top button is always on screen at the bottom right: a 56px light tile with a green arrow (48px on phones), modeled on tamalsen.dev so it is the brightest thing in that corner. Hover turns it green and lifts it 4px; a press shrinks it a touch. It glides to the top with the quartic ease.
 - The menu works out the current section from scroll positions, so it is right on load and on short screens.
 - After changing css/styles.css or js/script.js, bump the `?v=` tag on both links in index.html so browsers fetch the new files instead of a cached copy.
 - The back-to-top button is named `lift` (class and id), not "top" or "back-to-top": ad blockers with annoyance filters hide buttons with those common names, which made it vanish for visitors using them.
 - Project cards carry no plus badge on hover; the "View project" line is the cue.
+- Project cards lift 10px on hover with a deeper shadow and a faint green edge.

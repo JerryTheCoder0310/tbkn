@@ -174,11 +174,11 @@
 
   /* ---------- hero entrance ----------
      One clock for the whole first screen. It starts when the photo and fonts are ready (1.5s at most):
-     photo 0s, name 0.15s, subtitle types from 0.3s to about 1.35s, links 0.45s, scroll cue and
+     photo 0s, name 0.15s, subtitle types from 0.3s to about 2.35s, links 0.45s, scroll cue and
      back-to-top 0.6s. The timings for the other pieces live in the CSS under .intro.go. */
   var root = doc.documentElement, typed = $("#typed"), fullText = typed.textContent, entered = false;
   function typeOut() {
-    var t0 = performance.now(), D = 1050;
+    var t0 = performance.now(), D = 2050;
     (function step(now) {
       var n = Math.max(0, Math.min(fullText.length, Math.round((now - t0) / D * fullText.length)));
       typed.textContent = fullText.slice(0, n);
