@@ -22,6 +22,19 @@
         ["bio-schematic.jpg", "Schematic of an in-situ biomethanation reactor and a hybrid reactor with a packed column", "Reference schematic of in-situ and hybrid systems. Source: Wahid and Horn (2021), DOI 10.1186/s13068-021-02019-4."]
       ]
     },
+    hydro: {
+      meta: "Independent project, Dec 2026 to present",
+      title: "River Hydrokinetic Harvester",
+      desc: ["A small rotor that could power a water-quality sensor in the West Branch Susquehanna, with no dam. I started from 29 years of USGS flow data at Lewisburg, built a blade element momentum model in MATLAB, checked it against a published benchmark rotor, then designed a 200 mm three-blade rotor around the river's real flow. Everything here is simulation so far: modeled numbers, not measured ones."],
+      facts: [["Role", "Solo, independent study"], ["Tools", "MATLAB (BEMT), Python, CAD, USGS data"], ["Result", "Simulated Cp 0.282 at 0.40 m/s"]],
+      shots: [
+        ["hydro-drawing.jpg", "Engineering drawing of the three-blade rotor with front, side and 3D views, a 200.4 mm swept circle and a PETG parts list", "The 200 mm three-blade rotor, drawn as one PETG piece."],
+        ["hydro-usgs.jpg", "Three charts from USGS data at Lewisburg: velocity against discharge, a velocity duration curve, and median velocity by month", "29 years of USGS data: the river is slowest from July to October, so the rotor has to work there."],
+        ["hydro-bemt.jpg", "Power coefficient against tip-speed ratio for a benchmark rotor, comparing several airfoil data treatments with published model and test points", "Checking my MATLAB model against a published benchmark rotor and two sets of tests."],
+        ["hydro-cp.jpg", "Two charts of simulated power coefficient against tip-speed ratio for the design rotor at flow speeds from 0.25 to 1.00 m/s", "Simulated power coefficient of the design rotor across flow speeds."],
+        ["hydro-power.jpg", "Two charts: electrical power into the battery against flow speed for several generators, and the share of days a 0.5 Wh per day sensor stays powered", "Power into the battery, and how often a 0.5 Wh/day sensor stays powered."]
+      ]
+    },
     piezo: {
       meta: "Research, Oct to Dec 2026",
       title: "Piezoelectric Voltage Model",
@@ -287,7 +300,11 @@
     index = Math.max(0, Math.min(shots.length - 1, i));
     var s = shots[index];
     lbImg.src = src(s[0]); lbImg.alt = s[1];
-    lbCap.textContent = lb.classList.contains("photo") ? s[2] + "  \u00b7  " + (index + 1) + " / " + shots.length : s[2];
+    lbCap.textContent = s[2];
+    if (lb.classList.contains("photo")) {
+      var n = doc.createElement("span"); n.className = "lb-n"; n.textContent = (index + 1) + " / " + shots.length;
+      lbCap.appendChild(n);
+    }
     lbFig.classList.remove("swap"); void lbFig.offsetWidth; if (!reduceMotion) lbFig.classList.add("swap");
     prev.disabled = index === 0; next.disabled = index === shots.length - 1;
     var multi = shots.length > 1;
@@ -297,7 +314,7 @@
     [index - 1, index + 1].forEach(function (k) { if (shots[k]) { var im = new Image(); im.src = src(shots[k][0]); } });
   }
 
-  var ORDER = ["bio", "piezo", "prop", "coollife", "trash", "hcmut"];
+  var ORDER = ["hydro", "bio", "piezo", "prop", "coollife", "trash", "hcmut"];
   var nextp = $("#lb-nextp"), nextKey = null;
   function openGallery(key, start, trigger) {
     current = PROJECTS[key]; if (!current) return;

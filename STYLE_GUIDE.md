@@ -141,3 +141,11 @@ Runs on GSAP 3.12.5 + ScrollTrigger (`js/vendor/`, GSAP Standard License), shari
 - The back-to-top button is named `lift` (class and id), not "top" or "back-to-top": ad blockers with annoyance filters hide buttons with those common names, which made it vanish for visitors using them.
 - Project cards carry no plus badge on hover; the "View project" line is the cue.
 - Project cards lift 10px on hover with a deeper shadow and a faint green edge.
+
+## 16. Dec 25 update
+
+- Hero calmed down after tamalsen.dev: name clamp(2.5rem, 7vw, 6.75rem) at weight 700 with a 0.18em word gap; subtitle weight 500, clamp(0.72rem, 1.3vw, 1.08rem); "Find me on" links 1.02rem; the photo overlay is a little darker so the text reads without shouting.
+- Project grid, newest first: River Hydrokinetic Harvester (wide), then Biomethanation and Piezoelectric as half-width cards (`.pc.h`, two to a row), then four small cards. Half cards fall back to single cells when filtered or on phones.
+- River Hydrokinetic Harvester is a solo, independent study and simulation only: every number on the site matches the resume (29 years of USGS data, 200 mm rotor, simulated Cp 0.282 at 0.40 m/s, 0.5 Wh/day sensor, 50 Wh storage). Do not describe any of it as measured.
+- "View project" has no line beside it. Photo captions read "Title.  3 / 5" with the count in a separate green span, no middle dot.
+- Resume PDF replaced with the December 25 version (B.S. in Environmental Engineering, Minor in Mathematics).

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261220e">
+<link rel="stylesheet" href="css/styles.css?v=20261225a">
 <script>/* hide the hero pieces until script.js starts the entrance; shown anyway after 3s if scripts fail */
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro");setTimeout(function(){document.documentElement.classList.add("go")},3000);}</script>
 </head>
@@ -108,28 +108,32 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentEle
 </div>
 <div class="pg" id="pg">
   <article class="pc w rv" data-c="research">
-    <div class="im"><img src="assets/images/bio-digesters.jpg" alt="" loading="lazy" width="1400" height="349"></div>
-    <div class="pt"><h3><button type="button" data-open="bio">Biomethanation Research</button></h3><span class="swap"><small>Research, Sep 2026 to present</small><span class="more" aria-hidden="true">View project<i></i></span></span></div>
+    <div class="im"><img src="assets/images/hydro-cover.jpg" alt="" loading="lazy" width="1500" height="710"></div>
+    <div class="pt"><h3><button type="button" data-open="hydro">River Hydrokinetic Harvester</button></h3><span class="swap"><small>Independent project, Dec 2026 to present</small><span class="more" aria-hidden="true">View project</span></span></div>
   </article>
-  <article class="pc rv" data-c="research">
+  <article class="pc h rv" data-c="research">
+    <div class="im"><img src="assets/images/bio-digesters.jpg" alt="" loading="lazy" width="1400" height="349"></div>
+    <div class="pt"><h3><button type="button" data-open="bio">Biomethanation Research</button></h3><span class="swap"><small>Research, Sep 2026 to present</small><span class="more" aria-hidden="true">View project</span></span></div>
+  </article>
+  <article class="pc h rv" data-c="research">
     <div class="im"><img src="assets/images/piezo-chart.jpg" alt="" loading="lazy" width="1500" height="605"></div>
-    <div class="pt"><h3><button type="button" data-open="piezo">Piezoelectric Voltage Model</button></h3><span class="swap"><small>Research, Oct to Dec 2026</small><span class="more" aria-hidden="true">View project<i></i></span></span></div>
+    <div class="pt"><h3><button type="button" data-open="piezo">Piezoelectric Voltage Model</button></h3><span class="swap"><small>Research, Oct to Dec 2026</small><span class="more" aria-hidden="true">View project</span></span></div>
   </article>
   <article class="pc rv" data-c="hardware">
     <div class="im"><img src="assets/images/prop-cover.jpg" alt="" loading="lazy" width="520" height="390"></div>
-    <div class="pt"><h3><button type="button" data-open="prop">Tubercle Propeller</button></h3><span class="swap"><small>Team project, Nov 2026</small><span class="more" aria-hidden="true">View project<i></i></span></span></div>
+    <div class="pt"><h3><button type="button" data-open="prop">Tubercle Propeller</button></h3><span class="swap"><small>Team project, Nov 2026</small><span class="more" aria-hidden="true">View project</span></span></div>
   </article>
   <article class="pc rv" data-c="hardware">
     <div class="im"><img src="assets/images/cool-circuit.jpg" alt="" loading="lazy" width="1300" height="975"></div>
-    <div class="pt"><h3><button type="button" data-open="coollife">Cool Life Smart Blinds</button></h3><span class="swap"><small>Team project, Sep to Oct 2026</small><span class="more" aria-hidden="true">View project<i></i></span></span></div>
+    <div class="pt"><h3><button type="button" data-open="coollife">Cool Life Smart Blinds</button></h3><span class="swap"><small>Team project, Sep to Oct 2026</small><span class="more" aria-hidden="true">View project</span></span></div>
   </article>
   <article class="pc rv" data-c="hardware">
     <div class="im"><img src="assets/images/trash-layout.jpg" alt="" loading="lazy" width="1500" height="844"></div>
-    <div class="pt"><h3><button type="button" data-open="trash">Trash2Pen Smart Box</button></h3><span class="swap"><small>Founder, May to Sep 2025</small><span class="more" aria-hidden="true">View project<i></i></span></span></div>
+    <div class="pt"><h3><button type="button" data-open="trash">Trash2Pen Smart Box</button></h3><span class="swap"><small>Founder, May to Sep 2025</small><span class="more" aria-hidden="true">View project</span></span></div>
   </article>
-  <article class="pc w rv" data-c="hardware">
+  <article class="pc rv" data-c="hardware">
     <div class="im"><img src="assets/images/hcmut-breadboard.jpg" alt="" loading="lazy" width="900" height="1200" style="object-position:50% 48%"></div>
-    <div class="pt"><h3><button type="button" data-open="hcmut">HCMUT Internship</button></h3><span class="swap"><small>Internship, Jun to Aug 2024</small><span class="more" aria-hidden="true">View project<i></i></span></span></div>
+    <div class="pt"><h3><button type="button" data-open="hcmut">HCMUT Internship</button></h3><span class="swap"><small>Internship, Jun to Aug 2024</small><span class="more" aria-hidden="true">View project</span></span></div>
   </article>
 </div>
 </section>
@@ -137,9 +141,15 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentEle
 <section id="experience">
 <div class="exp-wrap">
   <h2 class="section-title rv">Professional<br>Experience</h2>
-  <p class="exp-edu rv">B.S. in Environmental/Civil Engineering, Bucknell University, Aug 2026 to May 2030</p>
+  <p class="exp-edu rv">B.S. in Environmental Engineering, Minor in Mathematics, Bucknell University, Aug 2026 to May 2030</p>
   <div class="tabs rv">
-    <div class="tab open"><h3><button type="button" aria-expanded="true"><span>Research Assistant, Bucknell University</span><em>Sep 2026 to present</em></button></h3>
+    <div class="tab open"><h3><button type="button" aria-expanded="true"><span>Independent Engineering Project, River Hydrokinetic Energy Harvester</span><em>Dec 2026 to present</em></button></h3>
+      <div class="tb"><div class="tb-in"><ul>
+        <li>Analyzed 29 years (1997 to 2026) of USGS discharge data for the West Branch Susquehanna at Lewisburg to estimate seasonal river velocity.</li>
+        <li>Designed a 200 mm three-blade hydrokinetic rotor in MATLAB and CAD, reaching a simulated Cp of 0.282 at 0.40 m/s.</li>
+        <li>Modeled power reliability for a 0.5 Wh/day water-quality sensor with 50 Wh of storage under low flow and velocity uncertainty.</li></ul>
+        <div><span>MATLAB</span><span>BEMT</span><span>CAD</span><span>USGS data</span></div></div></div></div>
+    <div class="tab"><h3><button type="button" aria-expanded="false"><span>Research Assistant, Bucknell University</span><em>Sep 2026 to present</em></button></h3>
       <div class="tb"><div class="tb-in"><ul>
         <li>Study how pH variation affects volatile solids reduction (VSR) and dewatering efficiency.</li>
         <li>Evaluate in-situ and ex-situ biomethanation systems to improve methane production.</li>
@@ -252,6 +262,6 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentEle
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/script.js?v=20261220e"></script>
+<script src="js/script.js?v=20261225a"></script>
 </body>
 </html>
