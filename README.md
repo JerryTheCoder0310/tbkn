@@ -20,4 +20,4 @@ Layout inspired by tamalsen.dev. All text, projects and images are Khanh's own.
 
 Vendored libraries: GSAP 3.12.5 with ScrollTrigger (send button and scroll motion) and Lenis 1.1.13 (smooth scrolling) in `js/vendor/`.
 
-Live at https://jerrythecoder0310.github.io/tbkn/ (GitHub Pages, main branch, root). If the address changes (a custom domain, say), update `og:image` and `og:url` in `index.html` so link previews still show the photo.
+Live at https://jerrythecoder0310.github.io/khanh-nguyen-portfolio/ (GitHub Pages, main branch, root). If the address changes (a custom domain, say), update `og:image` and `og:url` in `index.html` so link previews still show the photo.
