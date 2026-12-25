@@ -97,19 +97,22 @@ section { position: relative; overflow: hidden; padding: var(--section-y) var(--
 }
 
 
-/* custom cursor (fine pointers only) */
+/* custom cursor (fine pointers only), after tamalsen.dev: the system arrow stays, a small dot trails it by
+   about 0.1s and a thin ring trails a little further. Over anything clickable the dot swells into a soft disc
+   inside the ring. Only translate, scale and opacity change, so nothing reflows. */
 #dot, #ring {
-  position: fixed; top: 0; left: 0; z-index: 300; pointer-events: none;
-  border-radius: 50%; opacity: 0; display: none;
+  position: fixed; top: 0; left: 0; z-index: 300; pointer-events: none; border-radius: 50%;
+  display: none; opacity: 0; transition: opacity 0.3s var(--ease);
 }
-#dot { width: 7px; height: 7px; margin: -3px 0 0 -3px; background: var(--accent); }
-#ring {
-  width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid var(--accent);
-  transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease), background 0.25s, border-color 0.25s;
+#dot {
+  width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--accent);
+  transition: opacity 0.3s var(--ease), scale 0.35s var(--ease), background 0.35s var(--ease);
 }
-#ring.big { width: 46px; height: 46px; margin: -23px 0 0 -23px; background: rgba(74, 222, 128, 0.07); border-color: rgba(74, 222, 128, 0.6); }
+#ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid rgba(74, 222, 128, 0.55); }
+#dot.on { scale: 3.4; background: rgba(74, 222, 128, 0.38); }
+#dot.down { scale: 2.6; }
+.cursor-in #dot, .cursor-in #ring { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
   .has-cursor #dot, .has-cursor #ring { display: block; }
 }
 
@@ -141,6 +144,12 @@ section { position: relative; overflow: hidden; padding: var(--section-y) var(--
 .nav li a i { font-style: normal; color: var(--accent); }
 .nav li a small { position: absolute; top: -4px; right: 0; font-size: 0.6rem; font-weight: 700; color: var(--accent); opacity: 0.7; }
 .nav li a:hover, .nav li a[aria-current="true"] { color: #fff; }
+/* hovering the menu dims the other links, so the one under the pointer stands out */
+.nav li a { transition: color var(--dur-fast), opacity 0.3s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .nav ul:hover li a { opacity: 0.45; }
+  .nav ul:hover li a:hover { opacity: 1; }
+}
 .nav li a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
   background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease);

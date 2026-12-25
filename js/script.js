@@ -215,22 +215,35 @@
     setTimeout(enter, 1500);
   }
 
-  /* ---------- custom cursor ---------- */
+  /* ---------- custom cursor ----------
+     Time-based easing, so it feels the same at 60 Hz and 144 Hz: the dot closes 63% of the gap every 0.09s,
+     the ring every 0.16s. Under reduced motion both sit on the pointer. */
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (fine) {
-    doc.documentElement.classList.add("has-cursor");
-    var dot = $("#dot"), ring = $("#ring"), mx = 0, my = 0, rx = 0, ry = 0, seen = false;
-    window.addEventListener("mousemove", function (e) {
+    root.classList.add("has-cursor");
+    var dot = $("#dot"), ring = $("#ring"), mx = -100, my = -100, dx = mx, dy = my, rx = mx, ry = my, last = 0, seen = false;
+    var T_DOT = reduceMotion ? 0 : 0.09, T_RING = reduceMotion ? 0 : 0.16;
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
       mx = e.clientX; my = e.clientY;
-      if (!seen) { seen = true; rx = mx; ry = my; dot.style.opacity = ring.style.opacity = 1; }
-      dot.style.transform = "translate(" + mx + "px," + my + "px)";
+      if (!seen) { seen = true; dx = rx = mx; dy = ry = my; }
+      root.classList.add("cursor-in");
+    }, { passive: true });
+    doc.addEventListener("mouseleave", function () { root.classList.remove("cursor-in"); });
+    doc.addEventListener("mouseenter", function () { if (seen) root.classList.add("cursor-in"); });
+    window.addEventListener("pointerdown", function () { dot.classList.add("down"); });
+    window.addEventListener("pointerup", function () { dot.classList.remove("down"); });
+    doc.addEventListener("mouseover", function (e) {
+      dot.classList.toggle("on", !!e.target.closest("a, button, input, textarea, label, .pc, .tile"));
     });
-    (function follow() {
-      rx += (mx - rx) * (reduceMotion ? 1 : 0.3); ry += (my - ry) * (reduceMotion ? 1 : 0.3);
-      ring.style.transform = "translate(" + rx + "px," + ry + "px)";
+    (function follow(now) {
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+      var kd = T_DOT ? 1 - Math.exp(-dt / T_DOT) : 1, kr = T_RING ? 1 - Math.exp(-dt / T_RING) : 1;
+      dx += (mx - dx) * kd; dy += (my - dy) * kd; rx += (mx - rx) * kr; ry += (my - ry) * kr;
+      dot.style.translate = dx.toFixed(2) + "px " + dy.toFixed(2) + "px";
+      ring.style.translate = rx.toFixed(2) + "px " + ry.toFixed(2) + "px";
       requestAnimationFrame(follow);
-    })();
-    doc.addEventListener("mouseover", function (e) { ring.classList.toggle("big", !!e.target.closest("a, button, input, textarea, .pc, .tab")); });
+    })(0);
   }
 
   /* ---------- hero photo: slow drift with the pointer ---------- */
